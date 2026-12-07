@@ -19,6 +19,9 @@
   --ready: #1d7635;
   --error: #92121e;
   --off: #e8e9ed;             /* surface2: a button that's busy or off */
+  --glass: #fbfbfc;           /* the top of a glass tile */
+  --glint: rgba(255, 255, 255, 0.9); /* its lit top edge */
+  --shade: rgba(12, 14, 18, 0.45);   /* the shadow under a screen of the app */
   --gutter: clamp(16px, 5vw, 24px);
   --meta: calc(0.944rem - 1px);       /* 15 at the default size, 49 at the largest */
   --title3: calc(0.972rem + 3.5px);   /* 20, 55 */
@@ -40,6 +43,9 @@
     --ready: #73e889;
     --error: #ff9da0;
     --off: #272a2f;
+    --glass: #272a2f;
+    --glint: rgba(255, 255, 255, 0.14);
+    --shade: rgba(0, 0, 0, 0.9);
   }
 }
 
@@ -200,28 +206,185 @@ article a:hover,
 
 /* ---- the home page ---- */
 
+/* The landing page (the owner, 2026-12-07): WAV's logo and line, one headline with the App Store line right
+   under it, three of the app's own screens, and three points. A phone first; three columns on a wide screen. */
+body:has(.hero) main,
+body:has(.hero) .foot {
+  max-width: calc(62rem + 2 * var(--gutter));
+}
+
+.hero {
+  padding-top: clamp(28px, 7vh, 72px);
+  text-align: center;
+}
+
 .brand {
-  margin: clamp(40px, 12vh, 112px) 0 0;
+  margin: 0;
   line-height: 0;
 }
 
 .brand .lockup {
-  width: 202px;
-  height: 56px;
+  width: 152px;
+  height: 42px;
+  margin: 0 auto;
 }
 
 .lede {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   color: var(--ink2);
   font-size: var(--title3);
   line-height: 1.35;
 }
 
-.cta {
-  margin: 32px 0 0;
+.hero h1 {
+  max-width: 17em;
+  margin: clamp(28px, 5vw, 44px) auto 0;
+  font-size: clamp(var(--large-title), 5.4vw, 3.3rem);
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-.button,
+/* Spanish runs longer: a step smaller, so the headline keeps to three lines on a phone. */
+.hero h1:lang(es) {
+  font-size: clamp(calc(var(--large-title) * 0.86), 5.4vw, 3.3rem);
+}
+
+/* The app's own screens, as rounded phone screens with no frame, in Light or Dark as the device is. On a phone
+   they sit in one row that scrolls sideways, a good part of the next one in view; on a wide screen all three show. */
+.shots {
+  display: flex;
+  gap: clamp(16px, 4vw, 44px);
+  margin: clamp(28px, 6vw, 56px) calc(-1 * var(--gutter)) 0;
+  padding: 8px var(--gutter) 32px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--gutter);
+  scrollbar-width: none;
+}
+
+.shots::-webkit-scrollbar {
+  display: none;
+}
+
+.shots li {
+  flex: none;
+  width: min(58vw, 264px);
+  scroll-snap-align: center;
+}
+
+.shots picture {
+  display: block;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The iPhone's own screen corners: one radius, written for each side of a tall picture. */
+  border-radius: 13.4% / 6.17%;
+  background: var(--group);
+  box-shadow: 0 0 0 1px var(--line), 0 12px 24px -14px var(--shade);
+}
+
+.points {
+  display: grid;
+  gap: 24px;
+  max-width: 30rem;
+  margin: clamp(20px, 4vw, 40px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* A point's sign: drawn here in a few strokes, on a tile of soft glass. */
+.glyph {
+  flex: none;
+  box-sizing: border-box;
+  width: 52px;
+  height: 52px;
+  padding: 13px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--glass), var(--group));
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 var(--glint);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.points h2 {
+  margin: 2px 0 0;
+}
+
+.points p {
+  margin: 2px 0 0;
+  color: var(--ink2);
+}
+
+/* The App Store line, right under the headline: plain words until WAV is there, then Apple's own badge. */
+.store {
+  margin: clamp(18px, 3vw, 26px) 0 0;
+  font-size: var(--title3);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* The badge's clear space (Apple's rule: a quarter of its height on every side). */
+.store a {
+  display: inline-block;
+  margin: -4px 0 -12px;
+  padding: 12px;
+  border-radius: 20px;
+}
+
+.store img {
+  display: block;
+}
+
+@media (min-width: 52em) {
+  /* The screens and the points share three columns, so each point sits under a screen. */
+  .shots,
+  .points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: none;
+  }
+
+  .shots {
+    justify-items: center;
+    margin-right: 0;
+    margin-left: 0;
+    padding-right: 0;
+    padding-left: 0;
+    overflow: visible;
+  }
+
+  .shots li {
+    width: min(100%, 320px);
+  }
+
+  .brand .lockup {
+    width: 180px;
+    height: 50px;
+  }
+
+  .points li {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+}
+
 .send {
   display: inline-flex;
   align-items: center;
@@ -244,75 +407,8 @@ article a:hover,
   cursor: pointer;
 }
 
-.button:active,
 .send:active {
   background: var(--gold-pressed);
-}
-
-.group {
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-  background: var(--group);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.group li + li {
-  margin-left: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.group a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0.65em 16px;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.group li + li a {
-  padding-left: 0;
-}
-
-.group a::after {
-  content: "";
-  flex: none;
-  width: 0.42em;
-  height: 0.42em;
-  margin-right: 0.2em;
-  border-top: 2px solid var(--ink3);
-  border-right: 2px solid var(--ink3);
-  transform: rotate(45deg);
-}
-
-.group a:focus-visible {
-  outline-offset: -2px;
-}
-
-/* ---- the coming-soon root, until launch ---- */
-
-/* WAV's name, its line and "Coming soon.", with the footer at the foot of the screen. */
-body:has(.soon) {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-body:has(.soon) main {
-  flex: 1 0 auto;
-}
-
-.soon {
-  margin: 6px 0 0;
-  color: var(--ink);
-  font-size: var(--title3);
-  font-weight: 600;
-  line-height: 1.35;
 }
 
 /* ---- the support page ---- */
@@ -684,14 +780,34 @@ blockquote {
   margin-top: 56px;
 }
 
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 6px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: var(--meta);
+  font-weight: 500;
+}
+
+/* Each of the footer's links is a finger tall. */
+.foot ul a,
+.foot p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .foot p {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px 24px;
+  gap: 0 24px;
   margin: 0;
-  padding: 16px 0 max(32px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+  padding: 0 0 max(24px, env(safe-area-inset-bottom));
   color: var(--ink2);
   font-size: var(--meta);
   font-weight: 500;
@@ -701,9 +817,59 @@ blockquote {
   color: var(--ink);
 }
 
+/* Apple's credit line for the App Store's name (the landing page). */
+.foot .credit {
+  display: block;
+  margin-top: -12px;
+  color: var(--ink3);
+  font-size: calc(var(--meta) - 2px);
+  font-weight: 400;
+}
+
+/* A wide screen: the footer is one row, the four pages, the other language, then the copyright line at the right. */
+@media (min-width: 52em) {
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 24px;
+  }
+
+  .foot::before {
+    content: "";
+    flex: 0 0 100%;
+    border-top: 1px solid var(--line);
+  }
+
+  .foot ul {
+    padding: 6px 0;
+    border-top: 0;
+  }
+
+  .foot p {
+    flex: 1;
+    padding: 6px 0;
+  }
+
+  .foot .credit {
+    flex: 0 0 100%;
+    margin-top: 0;
+    padding: 0 0 max(24px, env(safe-area-inset-bottom));
+  }
+
+  .foot:not(:has(.credit)) {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 34em) {
-  .button,
   .send {
     width: 100%;
+  }
+
+  /* The footer's four links, two by two, so no one of them is left alone on a row. */
+  .foot ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }
