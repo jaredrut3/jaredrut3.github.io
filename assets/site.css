@@ -1,0 +1,709 @@
+/* WAV's website (6b plan, Task 9; built by app/tools/build-site.py, checked by app/tools/site-check.sh).
+   House Lights in Light and Dark (DESIGN §2.1), with Increase Contrast's values; Apple's system fonts with
+   New York titles (§2.3); one gold, for the one thing to do on a page. Nothing comes from anywhere else.
+   On an iPhone the text follows the phone's own text size, Larger Text included. Nothing moves. */
+
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;            /* canvas */
+  --group: #f1f3f5;           /* night0: a group of rows, the form's card */
+  --field: #ffffff;           /* surface */
+  --ink: #0c0e12;             /* chalk */
+  --ink2: #44484e;            /* chalk2 */
+  --ink3: #63666c;            /* chalk3: chevrons and a busy button's word */
+  --line: rgba(12, 14, 18, 0.14); /* hairline */
+  --gold: #fcba43;            /* lights: a fill, never words */
+  --gold-pressed: #eba731;
+  --on-gold: #090b0f;         /* onLights */
+  --head: #e89b0c;            /* crowdHead: the crowd mark's lit heads */
+  --ready: #1d7635;
+  --error: #92121e;
+  --off: #e8e9ed;             /* surface2: a button that's busy or off */
+  --gutter: clamp(16px, 5vw, 24px);
+  --meta: calc(0.944rem - 1px);       /* 15 at the default size, 49 at the largest */
+  --title3: calc(0.972rem + 3.5px);   /* 20, 55 */
+  --large-title: calc(0.722rem + 21.7px); /* 34, 60: Apple's large title at each size */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #050709;
+    --group: #1a1d21;
+    --field: #272a2f;
+    --ink: #ffffff;
+    --ink2: #d3d6db;
+    --ink3: #a3a6ac;
+    --line: rgba(255, 255, 255, 0.12);
+    --gold: #ffc054;
+    --gold-pressed: #e6a944;
+    --head: #ffc054;
+    --ready: #73e889;
+    --error: #ff9da0;
+    --off: #272a2f;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --ink2: #33353b;
+    --ink3: #44484e;
+    --line: #777a80;
+    --gold: #f5aa25;
+    --on-gold: #000000;
+    --head: #c98500;
+    --ready: #135825;
+    --error: #81111a;
+  }
+}
+
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --ink2: #e8e9ed;
+    --ink3: #d3d6db;
+    --line: #939599;
+    --gold: #ffd178;
+    --head: #ffd178;
+    --ready: #9df7aa;
+    --error: #ffb8b9;
+  }
+}
+
+html {
+  font-size: 106.25%; /* 17 px, Apple's body size */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* An iPhone's Safari: the phone's own text size. */
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html {
+    font: -apple-system-body;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.top,
+main,
+.foot {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(42rem + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+main {
+  container-type: inline-size;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The crowd mark and Soft wav (DESIGN §3.21): the letters in the text's color, the heads lit. */
+.lockup {
+  display: block;
+  fill: currentColor;
+}
+
+.lockup .head {
+  fill: var(--head);
+}
+
+.top {
+  padding-top: 10px;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.home .lockup {
+  width: 94px;
+  height: 26px;
+}
+
+h1 {
+  margin: 20px 0 0;
+  font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+  font-size: var(--large-title);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+h2 {
+  margin: 2em 0 0.5em;
+  font-size: var(--title3);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 1.6em 0 0.4em;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+p,
+ul,
+blockquote {
+  margin: 0 0 1em;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* Links in running text: the words' own color, underlined. */
+article a,
+.help a,
+.foot a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--ink3);
+}
+
+article a:hover,
+.help a:hover,
+.foot a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---- the home page ---- */
+
+.brand {
+  margin: clamp(40px, 12vh, 112px) 0 0;
+  line-height: 0;
+}
+
+.brand .lockup {
+  width: 202px;
+  height: 56px;
+}
+
+.lede {
+  margin: 18px 0 0;
+  color: var(--ink2);
+  font-size: var(--title3);
+  line-height: 1.35;
+}
+
+.cta {
+  margin: 32px 0 0;
+}
+
+.button,
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: min(11rem, 100%);
+  max-width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 0.55em 1.6em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:active,
+.send:active {
+  background: var(--gold-pressed);
+}
+
+.group {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--group);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.group li + li {
+  margin-left: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0.65em 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.group li + li a {
+  padding-left: 0;
+}
+
+.group a::after {
+  content: "";
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.2em;
+  border-top: 2px solid var(--ink3);
+  border-right: 2px solid var(--ink3);
+  transform: rotate(45deg);
+}
+
+.group a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---- the coming-soon root, until launch ---- */
+
+/* WAV's name, its line and "Coming soon.", with the footer at the foot of the screen. */
+body:has(.soon) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+body:has(.soon) main {
+  flex: 1 0 auto;
+}
+
+.soon {
+  margin: 6px 0 0;
+  color: var(--ink);
+  font-size: var(--title3);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---- the support page ---- */
+
+.card {
+  margin: 24px 0 28px;
+  padding: 20px 16px;
+  background: var(--group);
+  border-radius: 18px;
+}
+
+.card h2 {
+  margin: 0 0 14px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--ink2);
+  font-size: var(--meta);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+input,
+textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0.55em 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  /* Never below 16 px: at the smaller text sizes, an iPhone's Safari would zoom the page into the field. */
+  font-size: max(16px, 1rem);
+  line-height: 1.35;
+}
+
+textarea {
+  min-height: 8.5em;
+  resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline-offset: 0;
+}
+
+/* What the message is about: three rows, all in view, the chosen one checked (DESIGN §2.1 rule 4: a
+   selection is shown in chalk, never gold). Each row is one radio button the size of the row. */
+.choices {
+  margin: 0 0 16px;
+}
+
+.choices legend {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--ink2);
+  font-size: var(--meta);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.choices label {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  margin: 0;
+  padding: 0.55em 12px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+
+.choices label + label {
+  border-top: 0;
+}
+
+.choices label:first-of-type {
+  border-radius: 12px 12px 0 0;
+}
+
+.choices label:last-of-type {
+  border-radius: 0 0 12px 12px;
+}
+
+.choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choices span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.choices input:checked + span::after {
+  content: "";
+  flex: none;
+  width: 0.32em;
+  height: 0.64em;
+  margin: -0.2em 0.3em 0 0;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.choices input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+fieldset:disabled .choices label {
+  color: var(--ink3);
+}
+
+.send {
+  margin-top: 4px;
+}
+
+fieldset:disabled .send,
+form[aria-busy="true"] .send {
+  background: var(--off);
+  color: var(--ink3);
+  cursor: default;
+}
+
+fieldset:disabled input,
+fieldset:disabled textarea {
+  color: var(--ink3);
+}
+
+/* The honeypot: a field only a robot fills in. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+}
+
+.status[data-state] {
+  margin-top: 14px;
+}
+
+.status .icon {
+  display: none;
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.2em;
+}
+
+.status[data-state="sent"] .ok,
+.status[data-state="many"] .no,
+.status[data-state="failed"] .no {
+  display: block;
+}
+
+.icon .mark {
+  fill: none;
+  stroke: var(--page);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .dot {
+  fill: var(--page);
+}
+
+.ok .disc {
+  fill: var(--ready);
+}
+
+.no .disc {
+  fill: var(--error);
+}
+
+.hint {
+  margin: 16px 0 0;
+  color: var(--ink2);
+  font-size: var(--meta);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.help {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.help li {
+  padding: 14px 0;
+}
+
+.help li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* ---- a document ---- */
+
+.doc {
+  margin: 0 0 28px;
+}
+
+.version,
+.note {
+  margin: 8px 0 0;
+  color: var(--ink2);
+  font-size: var(--meta);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.note {
+  margin-top: 2px;
+}
+
+article > h2:first-of-type {
+  margin-top: 1.6em;
+}
+
+article ul {
+  padding-left: 1.25em;
+}
+
+article li {
+  margin: 0.35em 0;
+}
+
+article li > ul {
+  margin: 0.35em 0 0;
+}
+
+article li > p {
+  margin: 0.6em 0 0;
+}
+
+blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--line);
+  color: var(--ink2);
+}
+
+.table {
+  margin: 0 0 1.25em;
+  overflow-x: auto;
+}
+
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 0.5em 1em 0.5em 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink2);
+  font-size: var(--meta);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.table td {
+  padding: 0.6em 1em 0.6em 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+
+/* On a phone, and at large text, each row is a block: the first cell as its title, then each other cell
+   after its column's name, as the app's documents draw a table. */
+@container (max-width: 34em) {
+  .table table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    padding: 0.7em 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .table tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .table td:first-child {
+    font-weight: 600;
+  }
+
+  .table td + td {
+    margin-top: 0.2em;
+  }
+
+  .table td + td::before {
+    content: attr(data-label) ": ";
+    color: var(--ink2);
+  }
+}
+
+/* At the largest text sizes one long word in a title or a field's name can be wider than the column
+   ("Contáctanos"): there it breaks with a hyphen, not mid-word without one. Running text keeps its words
+   whole, which reads more easily at those sizes. (At the default size a phone's column is about 20 em, so
+   nothing hyphenates.) */
+@container (max-width: 12em) {
+  h1,
+  h2,
+  h3,
+  legend,
+  fieldset:not(.choices) > label {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+}
+
+/* ---- every page ---- */
+
+.foot {
+  margin-top: 56px;
+}
+
+.foot p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 16px 0 max(32px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--ink2);
+  font-size: var(--meta);
+  font-weight: 500;
+}
+
+.foot a {
+  color: var(--ink);
+}
+
+@media (max-width: 34em) {
+  .button,
+  .send {
+    width: 100%;
+  }
+}
