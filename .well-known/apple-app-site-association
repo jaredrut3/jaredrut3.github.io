@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "7DPLUQ36TX.com.jaredrut.wav"
+        ],
+        "components": [
+          {
+            "/": "/join",
+            "comment": "An invite: its token after the #, which the app reads"
+          },
+          {
+            "/": "/join/",
+            "comment": "An invite: its token after the #, which the app reads"
+          }
+        ]
+      }
+    ]
+  }
+}
