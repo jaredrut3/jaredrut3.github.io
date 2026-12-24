@@ -626,6 +626,39 @@ fieldset:disabled textarea {
   line-height: 1.4;
 }
 
+/* An invite's page: a link with no invite in it says only that. */
+.join p:last-child {
+  margin-bottom: 0;
+}
+
+/* The step after Get WAV: a quieter button, so only the first thing to do is gold. */
+.join .then {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+}
+
+.join .then:active {
+  background: var(--off);
+}
+
+/* What a privacy request about a child needs, once "A privacy request" is chosen (a browser that can't tell always
+   shows it). */
+.names {
+  margin: 0 0 16px;
+}
+
+@supports selector(:has(*)) {
+  .names {
+    display: none;
+  }
+
+  #contact:has([value="privacy"]:checked) .names {
+    display: block;
+  }
+}
+
 .help {
   margin: 0;
   padding: 0;
@@ -638,6 +671,86 @@ fieldset:disabled textarea {
 
 .help li + li {
   border-top: 1px solid var(--line);
+}
+
+/* The questions and answers: one group of rows, each opening in place. Nothing moves. */
+.lead {
+  margin: 6px 0 0;
+}
+
+.lead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lead a,
+.qa a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--ink3);
+}
+
+.lead + .card {
+  margin-top: 8px;
+}
+
+.qa {
+  background: var(--group);
+  border-radius: 18px;
+}
+
+.qa details {
+  padding: 0 16px;
+}
+
+.qa details + details summary {
+  border-top: 1px solid var(--line);
+}
+
+.qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 12px 0;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa summary::after {
+  content: "";
+  flex: none;
+  width: 0.42em;
+  height: 0.42em;
+  margin: -0.2em 0.2em 0 0;
+  border-right: 2px solid var(--ink3);
+  border-bottom: 2px solid var(--ink3);
+  transform: rotate(45deg);
+}
+
+.qa [open] summary::after {
+  margin-top: 0.2em;
+  transform: rotate(-135deg);
+}
+
+.qa ol,
+.qa ul {
+  padding-left: 1.25em;
+}
+
+.qa li + li {
+  margin-top: 0.5em;
 }
 
 /* ---- a document ---- */
@@ -771,6 +884,14 @@ blockquote {
     -webkit-hyphens: auto;
     hyphens: auto;
     hyphenate-limit-chars: 10 4 4;
+  }
+
+  /* A button's words take two lines there: its ends keep their size, so it stays a button and not a circle. */
+  .button,
+  .send {
+    padding-right: 0.4em;
+    padding-left: 0.4em;
+    border-radius: 32px;
   }
 }
 
